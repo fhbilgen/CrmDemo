@@ -1,0 +1,37 @@
+﻿@page
+@model CrmDemo.Pages.Users.IndexModel
+@{
+    ViewData["Title"] = "Users";
+}
+<h2>Users</h2>
+<p>
+    <a class="btn btn-sm btn-success" asp-page="/Users/Create">Add New User</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Birth Year</th>
+            <th>City</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Users)
+    {
+        <tr>
+            <td>@u.Username</td>
+            <td>@u.Name @u.Surname</td>
+            <td>@u.YearOfBirth</td>
+            <td>@u.City</td>
+            <td>@u.Email</td>
+            <td>
+                <a asp-page="/Users/Edit" asp-route-id="@u.Id" class="btn btn-sm btn-primary">Edit</a>
+                <a asp-page="/Users/Delete" asp-route-id="@u.Id" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

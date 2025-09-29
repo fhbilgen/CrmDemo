@@ -1,0 +1,14 @@
+﻿@page "{id:int}"
+@model CrmDemo.Pages.Users.DeleteModel
+@{
+    ViewData["Title"] = "Delete User";
+}
+<h2>Delete User</h2>
+@if (Model.UserToDelete != null)
+{
+    <p>Are you sure you want to delete user <strong>@Model.UserToDelete.Username</strong>?</p>
+    <form method="post">
+        <button class="btn btn-danger">Delete</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+}

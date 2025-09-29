@@ -1,0 +1,33 @@
+-- SQL Server table creation script for AppUser
+-- Adjust varbinary lengths if your hash/salt sizes differ.
+
+IF OBJECT_ID(N'dbo.AppUsers', N'U') IS NOT NULL
+    DROP TABLE dbo.AppUsers;
+GO
+
+CREATE TABLE dbo.AppUsers
+(
+    Id              INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_AppUsers PRIMARY KEY,
+    Username        NVARCHAR(64)      NOT NULL,
+    PasswordHash    VARBINARY(256)    NOT NULL,
+    PasswordSalt    VARBINARY(256)    NOT NULL,
+    Name            NVARCHAR(100)     NOT NULL,
+    Surname         NVARCHAR(100)     NOT NULL,
+    YearOfBirth     INT               NOT NULL,
+    City            NVARCHAR(100)     NULL,
+    Country         NVARCHAR(100)     NULL,
+    Gender          NVARCHAR(32)      NULL,
+    PhoneNumber     NVARCHAR(50)      NULL,
+    Email           NVARCHAR(256)     NULL,
+    Address         NVARCHAR(500)     NULL,
+    CONSTRAINT CK_AppUsers_YearOfBirth CHECK (YearOfBirth BETWEEN 1900 AND 2100)
+);
+GO
+
+-- Unique username (required)
+CREATE UNIQUE INDEX UX_AppUsers_Username ON dbo.AppUsers (Username);
+GO
+
+-- Optional unique email (only when not null) - filtered index
+CREATE UNIQUE INDEX UX_AppUsers_Email ON dbo.AppUsers (Email) WHERE Email IS NOT NULL;
+GO
